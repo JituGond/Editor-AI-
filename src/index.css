@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: "DM Sans", "Noto Sans Oriya", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Plus Jakarta Sans", "Noto Sans Oriya", "Noto Sans Devanagari", system-ui, sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars cleanly for Filmora-style horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Filmstrip perforation pattern */
+.filmstrip-holes {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.85) 0px,
+    rgba(0, 0, 0, 0.85) 6px,
+    rgba(255, 255, 255, 0.22) 6px,
+    rgba(255, 255, 255, 0.22) 12px,
+    rgba(0, 0, 0, 0.85) 12px,
+    rgba(0, 0, 0, 0.85) 18px
+  );
+}
+
+@keyframes fx-shake-anim {
+  0%, 100% { transform: translate(0, 0) scale(1.03); }
+  20% { transform: translate(-3px, 2px) scale(1.03); }
+  40% { transform: translate(3px, -2px) scale(1.03); }
+  60% { transform: translate(-2px, -3px) scale(1.03); }
+  80% { transform: translate(2px, 3px) scale(1.03); }
+}
+
+@keyframes fx-precip-fall {
+  0% { background-position: 0 0; }
+  100% { background-position: 18px 64px; }
+}
+
+.fx-shake-live {
+  animation: fx-shake-anim 0.22s infinite linear;
+}
+
+.fx-precip-live {
+  animation: fx-precip-fall 0.65s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Forever Hide - Captions, Watermark, Labels on Video */
+.video-caption,
+.auto-caption,
+.subtitle,
+.caption-text,
+.editor-watermark,
+.app-logo-on-video,
+.vlipsy-label,
+.broll-label,
+.caption-box,
+.caption,
+.watermark {
+  display: none !important;
+  visibility: hidden !important;
+}

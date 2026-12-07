@@ -1,0 +1,6 @@
+{
+  "name": "Editor AI",
+  "description": "AI-powered mobile & desktop video editor with timeline workspace, multilingual Odia/Hindi/English AI captions, viral marketing templates, and 4K 60FPS export.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
